@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Henrique Lima, Engenheiro de Software de Backend e Jogos</title>
+  <meta name="description" content="Henrique Lima é engenheiro de software sênior com mais de 7 anos de experiência em sistemas de backend e jogos, trabalhando com Go, C#, gRPC, PostgreSQL, Redis e Unity.">
+  <meta name="theme-color" content="#f7a3c3">
+  <link rel="canonical" href="https://henriquelima1408.github.io/pt-br/">
+  <link rel="alternate" hreflang="en" href="https://henriquelima1408.github.io/">
+  <link rel="alternate" hreflang="pt-BR" href="https://henriquelima1408.github.io/pt-br/">
+  <link rel="alternate" hreflang="x-default" href="https://henriquelima1408.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Henrique Lima, Engenheiro de Software de Backend e Jogos">
+  <meta property="og:description" content="Henrique Lima é engenheiro de software sênior com mais de 7 anos de experiência em sistemas de backend e jogos, trabalhando com Go, C#, gRPC, PostgreSQL, Redis e Unity.">
+  <meta property="og:url" content="https://henriquelima1408.github.io/pt-br/">
+  <meta property="og:image" content="https://henriquelima1408.github.io/assets/share.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="../assets/fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <a class="skip" href="#systems">Ir para o conteúdo</a>
+
+  <header class="intro">
+    <div class="wrap">
+      <div class="topbar">
+      <p class="langs"><a href="../" lang="en" hreflang="en">English</a> <span aria-current="true">Português</span></p>
+      <nav class="nav" aria-label="Principal">
+        <a href="#systems">Sistemas</a>
+        <a href="#games">Jogos</a>
+        <a href="#experience">Experiência</a>
+        <a href="#skills">Skills</a>
+        <a href="#contact">Contato</a>
+      </nav>
+      </div>
+      <div class="intro-grid">
+        <div class="intro-text">
+          <h1><span>Henrique</span> <span>Lima</span></h1>
+          <p class="lede">Engenheiro de software sênior com mais de 7 anos em backend e jogos. Desenvolvo serviços em Go e C# para produtos jogados por milhões de pessoas e já lancei jogos em Unity, Unreal e Roblox.</p>
+          <div class="actions">
+            <a class="button solid" href="#systems">Backend</a>
+            <a class="button" href="#games">Jogos</a>
+          </div>
+        </div>
+        <div class="portrait">
+          <img src="../assets/henrique.webp" width="900" height="1125" fetchpriority="high" alt="Henrique rindo ao lado de um mascote gigante de pônei rosa em um evento">
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="results wrap" id="systems" aria-labelledby="systems-title">
+      <h2 id="systems-title">Sistemas que desenvolvi</h2>
+      <article class="feature">
+        <div class="feature-intro">
+          <h3>Plataforma de jogos com dinheiro real</h3>
+          <p class="where">RedePOS</p>
+          <p>Projetei e desenvolvi partes centrais deste backend: microsserviços em Go para rodadas de jogo, compras e pagamento de prêmios.</p>
+          <p class="tech">Go, gRPC, WebSocket, PostgreSQL, Redis, Apache Pulsar, Prometheus, OpenTelemetry</p>
+        </div>
+        <dl class="feature-parts">
+          <div><dt>Observabilidade</dt><dd>Construí do zero: métricas em cada chamada entre serviços, um dashboard para identificar problemas e IDs que acompanham a requisição de um serviço ao outro.</dd></div>
+          <div><dt>Rate limiting</dt><dd>Um token bucket na borda, com uma camada compartilhada no Redis para que todas as instâncias do gateway apliquem os mesmos limites.</dd></div>
+          <div><dt>WebSocket</dt><dd>Heartbeats e prazos nas conexões ativas, para detectar e encerrar clientes que caíram.</dd></div>
+          <div><dt>Checkout e prêmios</dt><dd>Compras em duas fases que tratam débitos incertos, e prêmios que podem ser reprocessados sem pagar duas vezes.</dd></div>
+          <div><dt>Rodadas de jogo</dt><dd>Um lease em cada rodada garante exatamente um resultado, e o estado é reconstruído a partir do PostgreSQL se o Redis for perdido.</dd></div>
+        </dl>
+      </article>
+      <div class="compare">
+        <article class="system">
+          <h3>Pipeline de eventos de clientes</h3>
+          <p class="where">RedePOS</p>
+          <p>Projetei e desenvolvi o serviço que envia eventos de clientes para o CRM de marketing, cerca de 400 mil por dia. Ele direciona os eventos por empresa, reprocessa falhas temporárias e guarda as demais para análise.</p>
+          <p class="tech">Go, Apache Pulsar, PostgreSQL, Couchbase</p>
+        </article>
+        <article class="system">
+          <h3>Checkout dentro do WhatsApp</h3>
+          <p class="where">RedePOS</p>
+          <p>Projetei e desenvolvi o serviço que permite ao cliente comprar e pagar com Pix sem sair da conversa. Ele confirma cada pagamento automaticamente e evita cobranças em duplicidade.</p>
+          <p class="tech">Go, WhatsApp Cloud API, Apache Pulsar, Couchbase</p>
+        </article>
+        <article class="system">
+          <h3>Detecção de trapaças em larga escala</h3>
+          <p class="where">Wildlife Studios, Sniper 3D</p>
+          <p>Projetei e desenvolvi um pipeline de detecção que já identificou mais de 2,83 milhões de trapaceiros.</p>
+          <h4>Denúncias de trapaça feitas por jogadores</h4>
+          <div class="bars">
+            <div class="bar"><span>Antes</span><b style="--w:70%">100%</b></div>
+            <div class="bar after"><span>Depois</span><b style="--w:21%">~30%</b></div>
+          </div>
+          <p class="tech">Go, C#</p>
+        </article>
+        <article class="system">
+          <h3>Entrega de conteúdo mais rápida e barata</h3>
+          <p class="where">Wildlife Studios</p>
+          <p>Reestruturei as dependências dos Asset Bundles e o pipeline de conteúdo, economizando cerca de US$ 200 mil por ano em transferência de dados na nuvem.</p>
+          <h4>Tempo de download dos assets</h4>
+          <div class="bars">
+            <div class="bar"><span>Antes</span><b style="--w:70%">~20 s</b></div>
+            <div class="bar after"><span>Depois</span><b style="--w:10.5%">~3 s</b></div>
+          </div>
+          <p class="tech">Unity, C#, Asset Bundles</p>
+        </article>
+        <article class="system">
+          <h3>Backend de monetização</h3>
+          <p class="where">Wildlife Studios, Sniper 3D</p>
+          <p>Desenvolvi o backend das loot boxes Supply Cache. O sistema aumentou o gasto de moedas do jogo em cerca de 300% e melhorou a retenção de jogadores.</p>
+          <p class="tech">Go, gRPC, PostgreSQL, Redis, CI/CD</p>
+        </article>
+        <article class="system">
+          <h3>Conteúdo novo sem atualizar o app</h3>
+          <p class="where">Tapps Games, My Boo 2 e Card Guardians</p>
+          <p>Desenvolvi o sistema over-the-air que os dois jogos usam para publicar conteúdo novo sem precisar lançar uma nova versão do app.</p>
+          <p class="tech">Unity, C#, Asset Bundles, Firebase</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="games" id="games" aria-labelledby="games-title">
+      <div class="wrap">
+        <h2 id="games-title">Jogos em que trabalhei</h2>
+        <ul class="games-grid">
+        <li class="lead">
+          <a class="game" href="https://play.google.com/store/apps/details?id=com.wildlifestudios.jet.airplane.games.sky.warriors">
+            <div class="art"><img src="../assets/games/sky-warriors.webp" width="1110" height="625" alt="" loading="lazy"></div>
+            <h3>Sky Warriors</h3>
+            <p>Desenvolvi funcionalidades cliente-servidor com Go, gRPC, PostgreSQL, Redis e Unity, incluindo o modo Arena.</p>
+          </a>
+          <a class="watch" href="https://www.youtube.com/watch?v=kX9Jcsyvv9g" data-video="kX9Jcsyvv9g" aria-label="Ver vídeo: Sky Warriors">Ver vídeo</a>
+        </li>
+        <li class="lead">
+          <a class="game" href="https://play.google.com/store/apps/details?id=com.fungames.sniper3d">
+            <div class="art"><img src="../assets/games/sniper-3d.webp" width="616" height="353" alt="" loading="lazy"></div>
+            <h3>Sniper 3D</h3>
+            <p>Desenvolvi o pipeline de detecção de trapaças e o backend do Supply Cache, peça central da monetização.</p>
+          </a>
+          <a class="watch" href="https://www.youtube.com/watch?v=2VgiVK_hOhM" data-video="2VgiVK_hOhM" aria-label="Ver vídeo: Sniper 3D">Ver vídeo</a>
+        </li>
+        <li>
+          <a class="game" href="https://store.steampowered.com/app/1046750/Extinction_Alien_Invasion/">
+            <div class="art"><img src="../assets/games/extinction.webp" width="616" height="353" alt="" loading="lazy"></div>
+            <h3>Extinction: Alien Invasion</h3>
+            <p>Meu próprio shooter arcade com elementos de RPG, desenvolvido totalmente sozinho e lançado na Steam.</p>
+          </a>
+          <a class="watch" href="https://www.youtube.com/watch?v=5wL33jcEZuU" data-video="5wL33jcEZuU" aria-label="Ver vídeo: Extinction: Alien Invasion">Ver vídeo</a>
+        </li>
+        <li>
+          <a class="game" href="https://kokkugames.com/projects/wonder-woman-the-themyscira-experience/">
+            <div class="art"><img src="../assets/games/wonder-woman.webp" width="616" height="353" alt="" loading="lazy"></div>
+            <h3>Wonder Woman: The Themyscira Experience</h3>
+            <p>Criei minigames em Lua para esta experiência no Roblox, que já passou de 61 milhões de visitas.</p>
+          </a>
+          <a class="watch" href="https://www.youtube.com/watch?v=FqJQ4mQz3j8" data-video="FqJQ4mQz3j8" aria-label="Ver vídeo: Wonder Woman: The Themyscira Experience">Ver vídeo</a>
+        </li>
+        <li>
+          <a class="game" href="https://www.soedesco.com/games/truck-driver">
+            <div class="art"><img src="../assets/games/truck-driver.webp" width="616" height="353" alt="" loading="lazy"></div>
+            <h3>Truck Driver</h3>
+            <p>Deixei a IA de tráfego cerca de 30% mais rápida e dei aos NPCs personas e decisões com lógica fuzzy.</p>
+          </a>
+          <a class="watch" href="https://www.youtube.com/watch?v=MEJwZjJ5z6w" data-video="MEJwZjJ5z6w" aria-label="Ver vídeo: Truck Driver">Ver vídeo</a>
+        </li>
+        <li>
+          <a class="game" href="https://play.google.com/store/apps/details?id=com.tapps.virtual.pet.games.myboo2">
+            <div class="art"><img src="../assets/games/my-boo-2.webp" width="616" height="353" alt="" loading="lazy"></div>
+            <h3>My Boo 2</h3>
+            <p>Desenvolvi o sistema over-the-air que atualiza o conteúdo do jogo remotamente.</p>
+          </a>
+        </li>
+        <li>
+          <a class="game" href="https://play.google.com/store/apps/details?id=com.tapps.roguelike.rpg.cardguardians">
+            <div class="art"><img src="../assets/games/card-guardians.webp" width="616" height="353" alt="" loading="lazy"></div>
+            <h3>Card Guardians</h3>
+            <p>Usa o mesmo sistema de conteúdo over-the-air, feito com Unity e Firebase.</p>
+          </a>
+          <a class="watch" href="https://www.youtube.com/watch?v=bjRm6KLR9rM" data-video="bjRm6KLR9rM" aria-label="Ver vídeo: Card Guardians">Ver vídeo</a>
+        </li>
+        <li>
+          <a class="game" href="https://www.smack-a-fool.com/">
+            <div class="art"><img src="../assets/games/smack-a-fool.webp" class="whole" width="600" height="600" alt="" loading="lazy"></div>
+            <h3>Smack a Fool</h3>
+            <p>Desenvolvi o matchmaking multiplayer com PlayFab e Unity.</p>
+          </a>
+        </li>
+        <li>
+          <a class="game" href="https://store.steampowered.com/app/973580/Sniper_Ghost_Warrior_Contracts/">
+            <div class="art"><img src="../assets/games/sniper-ghost-warrior.webp" width="616" height="353" alt="" loading="lazy"></div>
+            <h3>Sniper Ghost Warrior Contracts</h3>
+            <p>Adicionei armas, animações do jogador e funcionalidades a este shooter AA da CI Games.</p>
+          </a>
+          <a class="watch" href="https://www.youtube.com/watch?v=mYyDkQlkh1A" data-video="mYyDkQlkh1A" aria-label="Ver vídeo: Sniper Ghost Warrior Contracts">Ver vídeo</a>
+        </li>
+        <li>
+          <a class="game" href="https://www.youtube.com/watch?v=TC8_DeGMwsE">
+            <div class="art"><img src="../assets/games/tantra-rumble.webp" width="616" height="353" alt="" loading="lazy"></div>
+            <h3>Tantra Rumble</h3>
+            <p>Desenvolvi funcionalidades e melhorei a IA dos personagens com C++ e behavior trees da Unreal.</p>
+          </a>
+          <a class="watch" href="https://www.youtube.com/watch?v=TC8_DeGMwsE" data-video="TC8_DeGMwsE" aria-label="Ver vídeo: Tantra Rumble">Ver vídeo</a>
+        </li>
+        <li>
+          <a class="game" href="https://store.steampowered.com/app/682810/GUTS/">
+            <div class="art"><img src="../assets/games/guts.webp" width="900" height="506" alt="" loading="lazy"></div>
+            <h3>GUTS</h3>
+            <p>Trabalhei no port para PS4 e Xbox One, refatorando o multiplayer e o matchmaking.</p>
+          </a>
+          <a class="watch" href="https://www.youtube.com/watch?v=FmfeGZfOovY" data-video="FmfeGZfOovY" aria-label="Ver vídeo: GUTS">Ver vídeo</a>
+        </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="jobs wrap" id="experience" aria-labelledby="jobs-title">
+      <h2 id="jobs-title">Experiência</h2>
+      <article class="job">
+        <div>
+          <h3><a href="https://br.linkedin.com/company/redepos">RedePOS</a></h3>
+          <p class="when">Engenheiro de Software Sênior<br>mar. 2026 até hoje</p>
+        </div>
+        <ul>
+          <li>Desenvolvi o pipeline de eventos, o checkout no WhatsApp e serviços centrais da plataforma de jogos descritos em <a href="#systems">Sistemas que desenvolvi</a>.</li>
+          <li>Desenvolvi uma ferramenta de migração retomável para mais de 17 milhões de transações históricas. Um único índice reduziu uma consulta paginada de 258 segundos para 3 milissegundos.</li>
+          <li>Escrevi um proxy administrativo em Go e um painel de operações em Vue 3.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <div>
+          <h3><a href="https://wildlifestudios.com/">Wildlife Studios</a></h3>
+          <p class="when">Engenheiro de Software, Backend e Sistemas de Jogos<br>ago. 2021 a fev. 2026</p>
+        </div>
+        <ul>
+          <li>Desenvolvi os sistemas de detecção de trapaças, entrega de conteúdo e monetização descritos em <a href="#systems">Sistemas que desenvolvi</a>.</li>
+          <li>Reduzi o uso de memória em cerca de 400 MB por sessão com weak references e ferramentas de memória, diminuindo a taxa de ANR em aparelhos mais simples.</li>
+          <li>Desenvolvi funcionalidades cliente-servidor para o Sky Warriors, aumentando o engajamento no endgame em cerca de 5% e o gasto de moedas do jogo em cerca de 20%.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <div>
+          <h3><a href="https://tappsgames.com/">Tapps Games</a></h3>
+          <p class="when">Desenvolvedor de Jogos e Ferramentas<br>out. 2020 a ago. 2021</p>
+        </div>
+        <ul>
+          <li>Criei um sistema de atualização over-the-air com Unity, Firebase e Asset Bundles, para que My Boo 2 e Card Guardians recebessem conteúdo novo remotamente.</li>
+          <li>Desenvolvi um editor visual de nós na Unity que permitiu aos designers criar NPCs e quests sem depender da engenharia.</li>
+        </ul>
+      </article>
+      <article class="job">
+        <div>
+          <h3><a href="https://kokkugames.com/">Kokku</a></h3>
+          <p class="when">Desenvolvedor de Jogos<br>ago. 2019 a out. 2020<br>jan. 2018 a jul. 2018</p>
+        </div>
+        <ul>
+          <li>Otimizei a IA de tráfego do Truck Driver, melhorando o desempenho em cerca de 30% e adicionando lógica fuzzy e personas aos NPCs.</li>
+          <li>Desenvolvi o matchmaking multiplayer do Smack a Fool com PlayFab e Unity.</li>
+          <li>Criei minigames para Wonder Woman: The Themyscira Experience no Roblox.</li>
+          <li>Trabalhei em Sniper Ghost Warrior Contracts, Tantra Rumble e no port de GUTS para consoles.</li>
+        </ul>
+      </article>
+    </section>
+
+    <section class="background" id="skills">
+      <div class="wrap background-grid">
+        <div>
+          <h2>Skills</h2>
+        <dl class="facts">
+          <div><dt>Backend</dt><dd>Go, C#, gRPC, APIs REST, WebSocket, microsserviços</dd></div>
+          <div><dt>Dados e mensageria</dt><dd>PostgreSQL, Redis, Couchbase, Apache Pulsar</dd></div>
+          <div><dt>Infraestrutura</dt><dd>Docker, Kubernetes, CI/CD, Prometheus, OpenTelemetry</dd></div>
+          <div><dt>Jogos</dt><dd>Unity (C#), Unreal (C++), Roblox (Lua), PlayFab, Firebase</dd></div>
+          <div><dt>Desempenho</dt><dd>Profiling de memória e desempenho, concorrência, Asset Bundles</dd></div>
+          <div><dt>Sistemas de jogos</dt><dd>Matchmaking, lógica fuzzy, behavior trees, máquinas de estado</dd></div>
+          <div><dt>Plataformas</dt><dd>iOS, Android, PC, PS4, Xbox One, Roblox</dd></div>
+        </dl>
+        </div>
+        <div>
+          <h2>Formação</h2>
+        <dl class="facts">
+          <div><dt>Pós-graduação em Inteligência Artificial e Ciência de Dados</dt><dd><a href="https://www.linkedin.com/school/unibratec/">UNIBRATEC</a>, 2018 a 2020</dd></div>
+          <div><dt>Tecnólogo em Jogos Digitais</dt><dd><a href="https://portal.unicap.br/">Universidade Católica de Pernambuco</a>, 2016 a 2018</dd></div>
+        </dl>
+          <h2>Idiomas</h2>
+        <dl class="facts">
+          <div><dt>Português</dt><dd>Nativo</dd></div>
+          <div><dt>Inglês</dt><dd>Avançado</dd></div>
+        </dl>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="contact" id="contact">
+    <div class="wrap">
+      <h2>Vamos conversar</h2>
+      <p>Gosto muito de conversar sobre sistemas de backend, desenvolvimento de jogos e o que os dois têm em comum.</p>
+      <div class="actions">
+        <a class="button solid" href="https://www.linkedin.com/in/henriquelima1408/">Me chame no LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+  <dialog class="player" aria-label="Vídeo">
+    <form method="dialog"><button>Fechar</button></form>
+    <div class="player-frame"></div>
+  </dialog>
+  <script src="../video.js" defer></script>
+</body>
+</html>
